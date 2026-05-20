@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queezy - Quiz App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="logo-icon">Q</div>
+            <span>Queezy</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-section="home">Home</a>
+            <a href="#" class="nav-link" data-section="categories">Categories</a>
+            <a href="#" class="nav-link" data-section="leaderboard">Leaderboard</a>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section class="section" id="home-section">
+        <div class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">🎯 Quiz App v1.0</div>
+                <h1>Test Your Knowledge</h1>
+                <p class="hero-subtitle">Challenge yourself with fun quizzes across multiple categories. Track your score, beat the timer, and climb the leaderboard!</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" id="start-quiz-btn">
+                        Start Quiz
+                        <span class="btn-arrow">→</span>
+                    </button>
+                    <button class="btn btn-secondary" id="how-to-play-btn">
+                        How to Play
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="stat-number">6</span>
+                        <span class="stat-label">Categories</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="stat-number">30+</span>
+                        <span class="stat-label">Questions</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="stat-number">15s</span>
+                        <span class="stat-label">Per Question</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card card-1">
+                    <span class="card-icon">🏆</span>
+                    <span class="card-text">Score: 50</span>
+                </div>
+                <div class="floating-card card-2">
+                    <span class="card-icon">⏱️</span>
+                    <span class="card-text">Time: 12s</span>
+                </div>
+                <div class="floating-card card-3">
+                    <span class="card-icon">✅</span>
+                    <span class="card-text">Correct!</span>
+                </div>
+                <div class="hero-emoji">🎯</div>
+            </div>
+        </div>
+
+        <div class="features-section">
+            <h2 class="section-title">Why Play Queezy?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon-bg">⏱️</div>
+                    <h3>Timed Questions</h3>
+                    <p>15 seconds per question. Think fast and trust your instincts!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-bg">🏆</div>
+                    <h3>Score Tracking</h3>
+                    <p>Earn 10 points for each correct answer. Build your streak!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-bg">📊</div>
+                    <h3>Instant Results</h3>
+                    <p>See your performance breakdown with detailed statistics.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-bg">🎨</div>
+                    <h3>6 Categories</h3>
+                    <p>Science, Geography, History, Technology, Sports & Entertainment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section hidden" id="categories-section">
+        <div class="section-header">
+            <h2 class="section-title">Choose a Category</h2>
+            <p class="section-subtitle">Select your favorite topic and start quizzing!</p>
+        </div>
+        <div class="categories-grid" id="categories-grid">
+            <!-- Categories injected by JS -->
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="section hidden" id="quiz-section">
+        <div class="quiz-container">
+            <div class="quiz-header">
+                <div class="quiz-info">
+                    <span class="quiz-category" id="quiz-category">Science</span>
+                    <span class="quiz-counter" id="question-counter">Question 1 of 5</span>
+                </div>
+                <div class="timer-box">
+                    <svg class="timer-svg" viewBox="0 0 36 36">
+                        <path class="timer-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path id="timer-progress" class="timer-progress" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <span class="timer-number" id="timer">15</span>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <h2 class="question-text" id="question-text">Loading question...</h2>
+            </div>
+
+            <div class="options-grid" id="options-container">
+                <!-- Options injected by JS -->
+            </div>
+
+            <div class="quiz-footer">
+                <div class="score-box">
+                    <span class="score-label">Score</span>
+                    <span class="score-number" id="current-score">0</span>
+                </div>
+                <button class="btn btn-next hidden" id="next-btn">
+                    Next Question
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="section hidden" id="results-section">
+        <div class="results-container">
+            <div class="result-header">
+                <div class="result-trophy">🏆</div>
+                <h2 class="result-title">Quiz Completed!</h2>
+                <p class="result-subtitle">Here's how you performed</p>
+            </div>
+
+            <div class="result-score-card">
+                <div class="score-circle-big">
+                    <svg viewBox="0 0 36 36">
+                        <path class="score-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path id="score-progress" class="score-progress" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    </svg>
+                    <div class="score-center">
+                        <span class="final-score-number" id="final-score">0</span>
+                        <span class="score-divider">/</span>
+                        <span class="total-score-number" id="total-score">50</span>
+                    </div>
+                </div>
+                <p class="percentage-text" id="score-percentage">0%</p>
+                <p class="message-text" id="score-message">Keep practicing!</p>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-box">
+                    <span class="stat-box-icon">✅</span>
+                    <span class="stat-box-value" id="correct-count">0</span>
+                    <span class="stat-box-label">Correct</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-box-icon">❌</span>
+                    <span class="stat-box-value" id="wrong-count">0</span>
+                    <span class="stat-box-label">Wrong</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-box-icon">⏱️</span>
+                    <span class="stat-box-value" id="avg-time">0s</span>
+                    <span class="stat-box-label">Avg Time</span>
+                </div>
+            </div>
+
+            <div class="result-buttons">
+                <button class="btn btn-primary" id="play-again-btn">
+                    🔄 Play Again
+                </button>
+                <button class="btn btn-secondary" id="back-home-btn">
+                    🏠 Back to Home
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboard Section -->
+    <section class="section hidden" id="leaderboard-section">
+        <div class="section-header">
+            <h2 class="section-title">🏆 Leaderboard</h2>
+            <p class="section-subtitle">Top performers this week</p>
+        </div>
+        <div class="leaderboard-table" id="leaderboard-list">
+            <!-- Leaderboard items injected by JS -->
+        </div>
+    </section>
+
+    <!-- How to Play Modal -->
+    <div class="modal hidden" id="how-to-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">✕</button>
+            <h3>How to Play</h3>
+            <div class="modal-steps">
+                <div class="modal-step">
+                    <span class="step-number">1</span>
+                    <p><strong>Choose a Category</strong> — Pick from Science, Geography, History, Technology, Sports, or Entertainment.</p>
+                </div>
+                <div class="modal-step">
+                    <span class="step-number">2</span>
+                    <p><strong>Answer Quickly</strong> — You have 15 seconds per question. Select the correct option from 4 choices.</p>
+                </div>
+                <div class="modal-step">
+                    <span class="step-number">3</span>
+                    <p><strong>Earn Points</strong> — Get 10 points for each correct answer. Wrong answers show the correct one.</p>
+                </div>
+                <div class="modal-step">
+                    <span class="step-number">4</span>
+                    <p><strong>See Results</strong> — Review your score, accuracy, and average time per question.</p>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="modal-start-btn">Got it, Let's Play!</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Queezy Quiz App v1.0 • Built with HTML, CSS & JavaScript</p>
+    </footer>
+
+    <script src="game.js"></script>
+</body>
+</html>
